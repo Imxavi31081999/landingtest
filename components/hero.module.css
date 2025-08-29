@@ -1,0 +1,17 @@
+/* Subtle light beams and grid using provided palette */
+.beams {
+  background: radial-gradient(60% 40% at 50% -10%, rgba(5, 154, 244, 0.18), rgba(5, 154, 244, 0) 60%),
+    radial-gradient(50% 30% at 20% -20%, rgba(5, 154, 244, 0.16), rgba(5, 154, 244, 0) 60%),
+    radial-gradient(50% 30% at 80% -20%, rgba(5, 154, 244, 0.16), rgba(5, 154, 244, 0) 60%),
+    linear-gradient(180deg, rgba(4, 13, 19, 0.8), rgba(4, 13, 19, 0.2) 40%, rgba(6, 7, 15, 0) 70%);
+  mix-blend-mode: screen;
+}
+
+.grid {
+  background-image: linear-gradient(rgba(169, 168, 172, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(169, 168, 172, 0.06) 1px, transparent 1px);
+  background-size: 60px 60px, 60px 60px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 35%, black, transparent 70%);
+  mask-image: radial-gradient(60% 60% at 50% 35%, black, transparent 70%);
+}

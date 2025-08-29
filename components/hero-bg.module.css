@@ -1,0 +1,57 @@
+/* Background: dark base, faint grid, soft diagonal beams, scattered squares; masked to focus center */
+.root {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background-color: #06070f;
+}
+
+/* Grid + beams */
+.grid {
+  position: absolute;
+  inset: 0;
+  /* grid */
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 64px 64px,
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px) 0 0 / 64px 64px,
+    /* central radial glow */
+    radial-gradient(800px 400px at 50% 35%, rgba(5, 154, 244, 0.17), rgba(5, 154, 244, 0) 60%),
+    /* diagonal beams layered */
+    linear-gradient(115deg, rgba(5, 154, 244, 0.18), rgba(5, 154, 244, 0) 35%),
+    linear-gradient(115deg, rgba(5, 154, 244, 0.12), rgba(5, 154, 244, 0) 50%),
+    linear-gradient(115deg, rgba(5, 154, 244, 0.1), rgba(5, 154, 244, 0) 65%);
+  mask-image: radial-gradient(75% 55% at 50% 25%, #000 60%, transparent 100%);
+  opacity: 0.9;
+}
+
+/* Decorative squares */
+.squares {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.square {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: rgba(5, 154, 244, 0.16);
+  outline: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Planet with orbit */
+.planetWrap {
+  position: absolute;
+  right: 6%;
+  top: 45%;
+  width: 240px;
+  height: 240px;
+  opacity: 0.8;
+  filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.6));
+}
+
+@media (max-width: 768px) {
+  .planetWrap {
+    display: none;
+  }
+}
